@@ -3,11 +3,6 @@
 Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + application Android
 (TP Sup'Ptic, Licence 3 IR-RC). Thème n°6 « AntiArnaque ».
 
-> **Projet en cours de réalisation.** Le guide complet de A à Z, avec le code de chaque étape,
-> les commandes exactes et le dépannage, se trouve dans **[`GUIDE.md`](GUIDE.md)**.
-
-## Le projet
-
 L'utilisateur colle un SMS dans l'application Android ; celle-ci interroge une API FastAPI qui
 exécute un modèle de classification de texte (TF-IDF + Naive Bayes ou régression logistique)
 entraîné sur le dataset public *SMS Spam Collection*. L'application affiche un verdict
@@ -29,6 +24,12 @@ python ml/train.py
 ```
 
 Le script écrit `ml/modele/spam_model.joblib` et `ml/modele/metrics.json`.
+Il compare deux pipelines sur le même TF-IDF (1–2 grams, `min_df=2`) :
+
+- `MultinomialNB(alpha=0.1)` ;
+- `LogisticRegression(max_iter=1000, class_weight="balanced")`.
+
+Le modèle retenu est celui qui obtient le meilleur F1 sur la classe `spam`.
 
 ## 2. Lancer l'API
 
@@ -38,28 +39,74 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 # Documentation interactive : http://localhost:8000/docs
 ```
 
-## 3. Lancer l'application
-
-Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur, cliquer sur **Run**.
-L'API doit tourner pendant les tests. Sur un téléphone réel, remplacer `10.0.2.2` par l'adresse IP
-du PC dans `RetrofitClient.java` (voir `GUIDE.md` §8.8).
-
-## Contrat d'API
-
 | Méthode | URL | Corps | Réponse |
 |---|---|---|---|
 | GET | `/api/sante` | — | `{"statut": "ok"}` |
 | GET | `/api/modele` | — | métriques du modèle |
 | POST | `/api/analyser` | `{"texte": "..."}` (1 à 1000 caractères) | verdict, ou 422 |
 
+Exemple :
+
+```bash
+curl -X POST http://localhost:8000/api/analyser \
+  -H "Content-Type: application/json" \
+  -d "{\"texte\":\"WINNER!! You have won a 1000 cash prize. Call 09061701461 now to claim.\"}"
+```
+
+## 3. Lancer l'application
+
+Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur, cliquer sur **Run**.
+L'API doit tourner pendant les tests. Sur un téléphone réel, remplacer `10.0.2.2` par l'adresse IP
+du PC dans `RetrofitClient.java` (voir `GUIDE.md` §8.8).
+
+L'APK de la version 1.0 est joint à la release GitHub (`SpamGuard-v1.0.apk`).
+
 ## Résultats obtenus (jeu de test)
+
+Split 80/20 stratifié, `random_state=42` : 4 459 SMS d'entraînement, 1 115 SMS de test.
 
 | Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
 |---|---|---|---|---|
-| Naive Bayes | à compléter | à compléter | à compléter | à compléter |
-| Régression logistique | à compléter | à compléter | à compléter | à compléter |
+| Naive Bayes (retenu) | 0,9874 | 0,9927 | 0,9128 | 0,9510 |
+| Régression logistique | 0,9830 | 0,9392 | 0,9329 | 0,9360 |
 
-## Structure du dépôt
+Matrice de confusion du modèle retenu (lignes = réalité, colonnes = prédiction `[ham, spam]`) :
+
+```
+[[957   9]
+ [ 10 139]]
+```
+
+Le jeu de test contient 1 115 messages. Un modèle qui répondrait toujours `ham` aurait une
+exactitude d'environ 86,6 % mais un rappel spam nul : c'est pourquoi le rappel et le F1 sont
+suivis en priorité.
+
+## Captures
+
+Les captures doivent être prises dans l'émulateur (API démarrée) et enregistrées dans `captures/` :
+
+| Fichier | Contenu attendu |
+|---|---|
+| `captures/spam.png` | carte rouge « Arnaque probable », jauge > 90 % |
+| `captures/fiable.png` | carte verte « Message fiable » |
+| `captures/historique.png` | au moins 3 lignes colorées |
+| `captures/modele.png` | métriques, algorithme et date |
+
+```bash
+# une fois les fichiers ajoutés
+git add captures/*.png && git commit -m "docs: captures d'écran de l'application"
+```
+
+## Tests de recette
+
+- `python ml/train.py` : 5 574 messages, deux rapports, deux fichiers dans `ml/modele/`.
+- API : `/api/sante` 200 ; `/api/modele` identique à `metrics.json` ; spam/normal corrects ;
+  422 lisible pour un texte vide, absent ou de plus de 1 000 caractères.
+- Android : `./gradlew :app:assembleDebug` passe ; les trois écrans (analyse, historique, modèle)
+  sont branchés ; les états CHARGEMENT / SUCCES / ERREUR sont gérés.
+- Git : branches `feature/*`, PR relues et mergées, conflits de l'étape 6 résolus, tag `v1.0`.
+
+## Structure
 
 - `ml/` — dataset, entraînement et évaluation du modèle
 - `api/` — serveur FastAPI
@@ -74,5 +121,5 @@ Repository. https://doi.org/10.24432/C5CC84 — licence CC BY 4.0.
 
 ## Auteurs
 
-- Prénom NOM (étudiant A)
-- Prénom NOM (étudiant B)
+- Eric Evina M. (étudiant A)
+- Étudiant B (binôme) — à compléter
