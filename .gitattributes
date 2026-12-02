@@ -1,0 +1,6 @@
+# Le dataset doit rester octet pour octet identique (pas de conversion CRLF/LF).
+ml/data/SMSSpamCollection -text
+*.joblib binary
+*.png binary
+*.jpg binary
+*.pdf binary
