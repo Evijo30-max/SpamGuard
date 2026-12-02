@@ -82,7 +82,7 @@
 - [ ] Le code Android complet (Java/XML), compilable, testé sur émulateur
 - [ ] 4 captures : analyse arnaque, analyse fiable, historique, à propos du modèle
 - [ ] Une release GitHub `v1.0` avec l'APK attaché
-- [ ] Des commits signés par **les deux** membres, des PR relues, des issues fermées
+- [ ] Des commits de **chacun** des deux membres, des PR relues, des issues fermées
 
 ---
 
@@ -468,7 +468,6 @@ android/build/
 android/app/build/
 android/local.properties
 android/.cxx/
-android/captures/
 *.apk
 *.aab
 *.keystore
@@ -587,6 +586,17 @@ Attendu : `True`, environ 470 Ko, **5574 lignes**.
 
 ### 5.7 Premier commit et création de `develop`
 
+Votre dépôt étant déjà initialisé, `develop` existe déjà : vérifiez simplement que vous êtes dessus
+(`git branch`), puis ajoutez le projet Android, commitez et poussez :
+
+```bash
+git add .
+git commit -m "chore: structure du projet, guide, dataset SMS Spam Collection, squelette Android"
+git push
+```
+
+Si vous partiez d'un dépôt vide, la procédure complète serait :
+
 ```bash
 git add .
 git commit -m "chore: structure du projet, guide, dataset SMS Spam Collection, squelette Android"
@@ -597,6 +607,9 @@ git push -u origin develop
 ```
 
 ### 5.8 Inviter B et mettre `develop` par défaut (A)
+
+> **État de votre dépôt** — `develop` est déjà la branche par défaut. Il vous reste surtout à
+> **inviter B** comme collaborateur.
 
 **Inviter B :**
 
