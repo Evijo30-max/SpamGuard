@@ -546,7 +546,7 @@ Procédure :
 python -c "from pathlib import Path; p=Path('ml/data/SMSSpamCollection'); print(p.exists(), p.stat().st_size, 'octets'); print(sum(1 for _ in p.open(encoding='utf-8', errors='replace')), 'lignes')"
 ```
 
-Attendu : `True`, environ 200 Ko, **5574 lignes**.
+Attendu : `True`, environ 470 Ko, **5574 lignes**.
 
 > **PIÈGE** — Le fichier ne doit **pas** s'appeler `SMSSpamCollection.txt` : le script cherche
 > exactement `SMSSpamCollection`. Si Windows ajoute `.txt`, renommez en désactivant l'extension
