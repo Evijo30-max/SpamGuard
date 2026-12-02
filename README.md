@@ -83,19 +83,17 @@ suivis en priorité.
 
 ## Captures
 
-Les captures doivent être prises dans l'émulateur (API démarrée) et enregistrées dans `captures/` :
+Captures prises sur un téléphone Android (Vivo V21, Android 13), l'API tournant sur le PC et
+reliée par USB avec `adb reverse tcp:8000 tcp:8000` (l'URL de test pointe alors sur
+`http://127.0.0.1:8000/`).
 
-| Fichier | Contenu attendu |
+| Analyse d'une arnaque | Message fiable |
 |---|---|
-| `captures/spam.png` | carte rouge « Arnaque probable », jauge > 90 % |
-| `captures/fiable.png` | carte verte « Message fiable » |
-| `captures/historique.png` | au moins 3 lignes colorées |
-| `captures/modele.png` | métriques, algorithme et date |
+| ![Arnaque probable](captures/spam.png) | ![Message fiable](captures/fiable.png) |
 
-```bash
-# une fois les fichiers ajoutés
-git add captures/*.png && git commit -m "docs: captures d'écran de l'application"
-```
+| Historique | À propos du modèle |
+|---|---|
+| ![Historique des analyses](captures/historique.png) | ![Métriques du modèle](captures/modele.png) |
 
 ## Tests de recette
 
