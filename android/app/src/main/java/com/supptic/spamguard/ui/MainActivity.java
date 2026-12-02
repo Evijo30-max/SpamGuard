@@ -47,8 +47,12 @@ public class MainActivity extends AppCompatActivity {
         // Menu de la barre
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_historique) {
+            int id = item.getItemId();
+            if (id == R.id.action_historique) {
                 startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            } else if (id == R.id.action_modele) {
+                startActivity(new Intent(this, ModeleActivity.class));
                 return true;
             }
             return false;
