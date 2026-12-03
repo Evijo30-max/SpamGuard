@@ -101,3 +101,8 @@ Pistes d'amélioration, par ordre de coût :
 Limite éthique à assumer : l'application ne doit pas promettre une détection parfaite. L'écran
 « À propos du modèle » et les conseils de sécurité rappellent que le verdict est une **aide**, pas
 une garantie.
+
+
+## 5. Interprétation des probabilités
+
+La probabilité affichée par SpamGuard représente une estimation produite par le modèle et non une certitude absolue. L'utilisateur doit toujours rester vigilant, même lorsqu'un message est classé comme fiable.
