@@ -1,5 +1,9 @@
 # SpamGuard
 
+**Auteurs :**
+- **EVINA MBAHO Eric** — ITT3-IR (Étudiant A)
+- **AKEH Laila Rosalie** — ITT3-RC (Étudiant B)
+
 Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + application Android
 (TP Sup'Ptic, Licence 3 IR-RC). Thème n°6 « AntiArnaque ».
 
@@ -116,11 +120,6 @@ reliée par USB avec `adb reverse tcp:8000 tcp:8000` (l'URL de test pointe alors
 
 Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning
 Repository. https://doi.org/10.24432/C5CC84 — licence CC BY 4.0.
-
-## Auteurs
-
-- Eric Evina M. (étudiant A)
-- Étudiant B (binôme) — à compléter
 
 
 
