@@ -55,9 +55,9 @@ curl -X POST http://localhost:8000/api/analyser \
 
 ## 3. Lancer l'application
 
-Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur, cliquer sur **Run**.
-L'API doit tourner pendant les tests. Sur un téléphone réel, remplacer `10.0.2.2` par l'adresse IP
-du PC dans `RetrofitClient.java` (voir `GUIDE.md` §8.8).
+Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur (ou brancher un téléphone), cliquer sur **Run**.
+
+L'application fonctionne **directement hors-ligne** grâce au modèle embarqué (`android/app/src/main/assets/model.json`) : si l'API FastAPI tourne, elle est interrogée en priorité ; sinon, l'application bascule automatiquement sur le modèle local sans erreur « Serveur injoignable » (voir `DEPANNAGE.md`).
 
 L'APK de la version 1.0 est joint à la release GitHub (`SpamGuard-v1.0.apk`).
 

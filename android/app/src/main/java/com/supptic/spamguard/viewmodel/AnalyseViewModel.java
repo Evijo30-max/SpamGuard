@@ -1,8 +1,11 @@
 package com.supptic.spamguard.viewmodel;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
 import com.supptic.spamguard.data.AnalyseRepository;
 import com.supptic.spamguard.data.Resultat;
@@ -12,12 +15,16 @@ import com.supptic.spamguard.model.ReponseAnalyse;
 
 import java.util.List;
 
-public class AnalyseViewModel extends ViewModel {
+public class AnalyseViewModel extends AndroidViewModel {
 
     private final AnalyseRepository repository = AnalyseRepository.getInstance();
 
     private final MutableLiveData<Resultat<ReponseAnalyse>> analyse = new MutableLiveData<>();
     private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
+
+    public AnalyseViewModel(@NonNull Application application) {
+        super(application);
+    }
 
     // ----- Analyse (MainActivity) -----
 
@@ -27,7 +34,7 @@ public class AnalyseViewModel extends ViewModel {
 
     public void analyser(String texte) {
         analyse.setValue(Resultat.chargement());
-        repository.analyser(texte, analyse::setValue);
+        repository.analyser(getApplication(), texte, analyse::setValue);
     }
 
     // ----- Historique (HistoriqueActivity) -----
@@ -46,6 +53,6 @@ public class AnalyseViewModel extends ViewModel {
 
     public void chargerInfos() {
         infos.setValue(Resultat.chargement());
-        repository.infosModele(infos::setValue);
+        repository.infosModele(getApplication(), infos::setValue);
     }
 }
