@@ -1,5 +1,7 @@
 package com.supptic.spamguard.data;
 
+import android.content.Context;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -24,6 +26,7 @@ public class AnalyseRepository {
     private static AnalyseRepository instance;
     private final ApiService api = RetrofitClient.getApi();
     private final MutableLiveData<List<Analyse>> historique = new MutableLiveData<>(new ArrayList<>());
+    private volatile ModeleLocal modeleLocal;
 
     public static synchronized AnalyseRepository getInstance() {
         if (instance == null) instance = new AnalyseRepository();
@@ -34,24 +37,54 @@ public class AnalyseRepository {
         return historique;
     }
 
-    public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
-        executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
+    public void analyser(Context context, String texte, Rappel<ReponseAnalyse> rappel) {
+        final String message = texte;
+        executer(api.analyser(new RequeteAnalyse(message)), resultat -> {
             if (resultat.etat == Resultat.Etat.SUCCES) {
-                // Nouvelle liste (la plus récente en premier) pour que DiffUtil voie le changement
-                List<Analyse> liste = new ArrayList<>(historique.getValue());
-                liste.add(0, new Analyse(texte, resultat.donnees));
-                historique.setValue(liste);
+                enregistrer(message, resultat.donnees);
+                rappel.surResultat(resultat);
+            } else {
+                // Fallback hors-ligne : le modèle embarqué donne le même verdict que l'API.
+                try {
+                    ReponseAnalyse locale = local(context).analyser(message);
+                    enregistrer(message, locale);
+                    rappel.surResultat(Resultat.succes(locale));
+                } catch (Exception e) {
+                    rappel.surResultat(resultat);
+                }
             }
-            rappel.surResultat(resultat);
         });
     }
 
-    public void infosModele(Rappel<InfosModele> rappel) {
-        executer(api.infosModele(), rappel);
+    public void infosModele(Context context, Rappel<InfosModele> rappel) {
+        executer(api.infosModele(), resultat -> {
+            if (resultat.etat == Resultat.Etat.SUCCES) {
+                rappel.surResultat(resultat);
+            } else {
+                try {
+                    rappel.surResultat(Resultat.succes(local(context).getInfos()));
+                } catch (Exception e) {
+                    rappel.surResultat(resultat);
+                }
+            }
+        });
     }
 
     public void viderHistorique() {
         historique.setValue(new ArrayList<>());
+    }
+
+    private void enregistrer(String texte, ReponseAnalyse reponse) {
+        List<Analyse> liste = new ArrayList<>(historique.getValue());
+        liste.add(0, new Analyse(texte, reponse));
+        historique.setValue(liste);
+    }
+
+    private ModeleLocal local(Context context) {
+        if (modeleLocal == null) {
+            modeleLocal = ModeleLocal.get(context.getApplicationContext());
+        }
+        return modeleLocal;
     }
 
     private <T> void executer(Call<T> appel, Rappel<T> rappel) {

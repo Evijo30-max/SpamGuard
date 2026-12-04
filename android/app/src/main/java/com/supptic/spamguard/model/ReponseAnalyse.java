@@ -10,6 +10,15 @@ public class ReponseAnalyse {
     @SerializedName("probabilite_spam")
     private double probabiliteSpam;
 
+    public ReponseAnalyse() {
+    }
+
+    public ReponseAnalyse(boolean spam, String label, double probabiliteSpam) {
+        this.spam = spam;
+        this.label = label;
+        this.probabiliteSpam = probabiliteSpam;
+    }
+
     public boolean isSpam() {
         return spam;
     }
