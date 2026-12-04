@@ -1,5 +1,9 @@
 # SpamGuard
 
+**Auteurs :**
+- **EVINA MBAHO Eric** — ITT3-IR (Étudiant A)
+- **AKEH Laila Rosalie** — ITT3-RC (Étudiant B)
+
 Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + application Android
 (TP Sup'Ptic, Licence 3 IR-RC). Thème n°6 « AntiArnaque ».
 
@@ -55,9 +59,9 @@ curl -X POST http://localhost:8000/api/analyser \
 
 ## 3. Lancer l'application
 
-Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur, cliquer sur **Run**.
-L'API doit tourner pendant les tests. Sur un téléphone réel, remplacer `10.0.2.2` par l'adresse IP
-du PC dans `RetrofitClient.java` (voir `GUIDE.md` §8.8).
+Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur (ou brancher un téléphone), cliquer sur **Run**.
+
+L'application fonctionne **directement hors-ligne** grâce au modèle embarqué (`android/app/src/main/assets/model.json`) : si l'API FastAPI tourne, elle est interrogée en priorité ; sinon, l'application bascule automatiquement sur le modèle local sans erreur « Serveur injoignable » (voir `DEPANNAGE.md`).
 
 L'APK de la version 1.0 est joint à la release GitHub (`SpamGuard-v1.0.apk`).
 
@@ -117,7 +121,6 @@ reliée par USB avec `adb reverse tcp:8000 tcp:8000` (l'URL de test pointe alors
 Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning
 Repository. https://doi.org/10.24432/C5CC84 — licence CC BY 4.0.
 
-## Auteurs
 
-- Eric Evina M. (étudiant A)
-- Étudiant B (binôme) — à compléter
+
+> **Conseil de sécurité :** SpamGuard est un outil d'aide à la détection. Il ne remplace pas la vigilance de l'utilisateur face aux liens suspects, aux demandes de codes PIN ou aux sollicitations financières inhabituelles.

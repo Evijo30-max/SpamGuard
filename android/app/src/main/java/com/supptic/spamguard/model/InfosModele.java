@@ -19,6 +19,21 @@ public class InfosModele {
     @SerializedName("date_entrainement")
     private String dateEntrainement;
 
+    public InfosModele() {
+    }
+
+    public InfosModele(String algorithme, double exactitude, double precisionSpam, double rappelSpam,
+                       double f1Spam, int nbEntrainement, int nbTest, String dateEntrainement) {
+        this.algorithme = algorithme;
+        this.exactitude = exactitude;
+        this.precisionSpam = precisionSpam;
+        this.rappelSpam = rappelSpam;
+        this.f1Spam = f1Spam;
+        this.nbEntrainement = nbEntrainement;
+        this.nbTest = nbTest;
+        this.dateEntrainement = dateEntrainement;
+    }
+
     public String getAlgorithme() {
         return algorithme;
     }
