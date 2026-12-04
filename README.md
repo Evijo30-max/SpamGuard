@@ -121,3 +121,7 @@ Repository. https://doi.org/10.24432/C5CC84 — licence CC BY 4.0.
 
 - Eric Evina M. (étudiant A)
 - Étudiant B (binôme) — à compléter
+
+
+
+> **Conseil de sécurité :** SpamGuard est un outil d'aide à la détection. Il ne remplace pas la vigilance de l'utilisateur face aux liens suspects, aux demandes de codes PIN ou aux sollicitations financières inhabituelles.

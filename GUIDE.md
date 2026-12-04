@@ -4288,3 +4288,9 @@ histoire : celle de deux étudiants qui ont construit, testé et compris leur ap
 
 Bon courage — et montrez fièrement le résultat à vos parents.
 
+
+
+
+### Vérification avant chaque publication
+
+Avant de pousser une modification, vérifier les fichiers concernés avec `git status`, contrôler les changements avec `git diff` et s'assurer que les tests associés sont correctement exécutés.
