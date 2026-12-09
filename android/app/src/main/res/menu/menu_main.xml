@@ -15,4 +15,9 @@
         android:title="@string/menu_modele"
         app:iconTint="@color/on_primary"
         app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_bascule_url"
+        android:title="@string/menu_bascule_url"
+        app:showAsAction="never" />
 </menu>
