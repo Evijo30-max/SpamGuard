@@ -237,7 +237,7 @@ avec l'affichage de l'app.
 ## Livrables
 
 - Branche `feature/td-finale` → Pull Request vers `develop`.
-- `REPONSES.md` complété (ce fichier) et questions de compréhension dans `README.md`, avec les noms
+- `Reponse-Evina-ITT3IR.md` complété (ce fichier) et questions de compréhension dans `README.md`, avec les noms
   des deux étudiants.
 - Deux captures à joindre, prises sur un vrai téléphone : pastille **verte** (« Serveur en ligne »)
   et pastille **rouge** (« Serveur hors ligne », mode avion activé).
