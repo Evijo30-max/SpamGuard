@@ -121,6 +121,17 @@ reliée par USB avec `adb reverse tcp:8000 tcp:8000` (l'URL de test pointe alors
 Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning
 Repository. https://doi.org/10.24432/C5CC84 — licence CC BY 4.0.
 
+## Questions de compréhension (API hébergée)
+
+1. **Pourquoi le reste du code (modèles, ViewModel, écrans) n'a-t-il pas eu besoin d'être modifié lors du passage à l'API hébergée ?**
+   Grâce à l'architecture MVVM et au respect du même contrat d'API JSON : `RetrofitClient` centralise l'URL de base, `ApiService` et les classes modèles (`RequeteAnalyse`, `ReponseAnalyse`, `InfosModele`, `EtatServeur`) ne dépendent que des routes et du format JSON, et le Repository, le ViewModel ainsi que les Activities restent totalement indépendants de l'adresse physique du serveur.
+2. **Pourquoi l'adresse `10.0.2.2` fonctionnait-elle dans l'émulateur, mais pas sur un vrai téléphone ?**
+   `10.0.2.2` est un alias réseau spécial du routeur virtuel de l'émulateur Android qui redirige vers le `localhost` (`127.0.0.1`) du PC hôte ; sur un téléphone réel, cette adresse ne pointe pas vers l'ordinateur de développement.
+3. **Quelle est la différence entre un appel qui arrive dans `onFailure` et une réponse 404 ou 422 qui arrive dans `onResponse` ?**
+   `onFailure` est déclenché lorsque la communication réseau échoue avant d'obtenir une réponse HTTP (mode avion, erreur DNS, timeout, trafic HTTP en clair bloqué), tandis que `onResponse` est déclenché dès que le serveur renvoie une réponse HTTP valide, même s'il s'agit d'un code d'erreur applicatif comme `404` ou `422` (`response.isSuccessful()` vaut alors `false`).
+4. **Pourquoi n'avez-vous plus besoin du fichier `network_security_config.xml` ?**
+   Parce que l'API hébergée (`https://spamguard.sikapal.org/`) utilise **HTTPS**, qui est chiffré et autorisé par défaut par Android, contrairement au HTTP en clair (`http://10.0.2.2:8000/`) utilisé en local.
+
 
 
 > **Conseil de sécurité :** SpamGuard est un outil d'aide à la détection. Il ne remplace pas la vigilance de l'utilisateur face aux liens suspects, aux demandes de codes PIN ou aux sollicitations financières inhabituelles.
