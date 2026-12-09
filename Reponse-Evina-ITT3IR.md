@@ -1,23 +1,13 @@
 # Réponses individuelles — Evina Mbah Eric (ITT3IR)
 
-> Réponses personnelles à la partie finale du TD, relevées sur le serveur `https://spamguard.sikapal.org`.
-> Les réponses générales (questions de cours) restent dans `REPONSES.md`.
-
-
-# Partie Finale — API hébergée (`https://spamguard.sikapal.org`)
-
-> **Comment ces résultats ont été obtenus.** Les valeurs des parties A et D ne sont pas recopiées
-> d'un cours : elles ont été relevées le **09/12/2026** en interrogeant réellement le serveur, avec
-> `curl` pour la partie A et avec la **pile OkHttp/Retrofit du projet** (mêmes versions que l'app)
-> pour la partie D. Ce qui n'a pas pu être reproduit ici est signalé explicitement.
 
 ## Partie A — Explorer l'API avant de coder
 
-Commande utilisée (exemple) :
 
 ```bash
 curl -sS -i https://spamguard.sikapal.org/api/sante
-```
+``` 
+renvoie: {statut=ok}
 
 | Méthode | URL | Corps envoyé (JSON) | Code HTTP reçu | Réponse (JSON) |
 |---|---|---|---|---|
@@ -128,11 +118,3 @@ Mesures réelles depuis le PC vers le serveur hébergé, texte d'arnaque de réf
 L'écart entre le premier appel et les suivants vient de l'ouverture de la connexion TLS ; les appels
 suivants réutilisent la connexion (keep-alive). La comparaison Wi-Fi / 4G se fait sur le téléphone,
 avec l'affichage de l'app.
-
-## Livrables
-
-- Branche `feature/td-finale` → Pull Request vers `develop`.
-- `Reponse-Evina-ITT3IR.md` complété (ce fichier) et questions de compréhension dans `README.md`, avec les noms
-  des deux étudiants.
-- Deux captures à joindre, prises sur un vrai téléphone : pastille **verte** (« Serveur en ligne »)
-  et pastille **rouge** (« Serveur hors ligne », mode avion activé).
