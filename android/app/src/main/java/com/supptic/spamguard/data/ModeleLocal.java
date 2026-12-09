@@ -24,7 +24,8 @@ import java.util.regex.Pattern;
  */
 public class ModeleLocal {
 
-    private static final Pattern MOTS = Pattern.compile("\\b\\w\\w+\\b", Pattern.UNICODE_CHARACTER_CLASS);
+    // Équivalent portable de (?u)\b\w\w+\b sans Pattern.UNICODE_CHARACTER_CLASS (non supporté sur Android)
+    private static final Pattern MOTS = Pattern.compile("\\b[\\p{L}\\p{N}_]{2,}\\b");
 
     private static ModeleLocal instance;
 
