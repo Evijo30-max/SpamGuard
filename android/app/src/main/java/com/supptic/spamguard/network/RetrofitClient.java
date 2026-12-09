@@ -8,23 +8,37 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
 
-    // Émulateur -> PC hôte. L'application fonctionne aussi SANS serveur grâce au modèle embarqué.
-    private static final String BASE_URL = "http://10.0.2.2:8000/";
+    public static final String URL_SERVEUR = "https://spamguard.sikapal.org/";
+    public static final String URL_LOCAL = "http://10.0.2.2:8000/";
+
+    private static String baseUrl = URL_SERVEUR;
     private static ApiService api;
 
     public static synchronized ApiService getApi() {
         if (api == null) {
             OkHttpClient client = new OkHttpClient.Builder()
-                    .connectTimeout(2, TimeUnit.SECONDS)
-                    .readTimeout(5, TimeUnit.SECONDS)
+                    .connectTimeout(10, TimeUnit.SECONDS)
+                    .readTimeout(10, TimeUnit.SECONDS)
                     .build();
             api = new Retrofit.Builder()
-                    .baseUrl(BASE_URL)
+                    .baseUrl(baseUrl)
                     .client(client)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build()
                     .create(ApiService.class);
         }
         return api;
+    }
+
+    public static synchronized void setUtiliserLocal(boolean local) {
+        String nouvelleUrl = local ? URL_LOCAL : URL_SERVEUR;
+        if (!nouvelleUrl.equals(baseUrl)) {
+            baseUrl = nouvelleUrl;
+            api = null;
+        }
+    }
+
+    public static synchronized boolean isUtiliserLocal() {
+        return URL_LOCAL.equals(baseUrl);
     }
 }
