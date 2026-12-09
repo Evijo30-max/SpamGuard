@@ -106,3 +106,30 @@ une garantie.
 ## 5. Interprétation des probabilités
 
 La probabilité affichée par SpamGuard représente une estimation produite par le modèle et non une certitude absolue. L'utilisateur doit toujours rester vigilant, même lorsqu'un message est classé comme fiable.
+
+---
+
+# Partie Finale — API hébergée (`https://spamguard.sikapal.org`)
+
+## Partie A — Exploration des routes dans Swagger
+
+| Méthode | URL | Corps envoyé (JSON) | Code HTTP reçu | Réponse (JSON) |
+|---|---|---|---|---|
+| `GET` | `/api/sante` | — | `200` | `{"statut":"ok"}` |
+| `GET` | `/api/modele` | — | `200` | `{"algorithme":"Naive Bayes","exactitude":0.9874,"precision_spam":0.9927,"rappel_spam":0.9128,"f1_spam":0.951,"nb_entrainement":4459,"nb_test":1115,"date_entrainement":"2026-11-11 19:17"}` |
+| `POST` | `/api/analyser` | `{"texte":"WINNER!! You have won a 1000 cash prize. Call 09061701461 now to claim."}` | `200` | `{"spam":true,"label":"spam","probabilite_spam":1.0}` |
+| `POST` | `/api/analyser` (texte vide) | `{"texte":""}` | `422` | `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` |
+
+- Interface Java décrivant les appels : `network/ApiService.java`.
+- Classe Java correspondant à la réponse de `/api/analyser` : `model/ReponseAnalyse.java`.
+- Si l'on oublie le `/` final dans `BASE_URL`, Retrofit lève `IllegalArgumentException: baseUrl must end in /: https://spamguard.sikapal.org`.
+
+## Partie D — Tableau des erreurs réseau
+
+| # | Situation provoquée | Méthode appelée | Message ou exception obtenue | Explication en une phrase |
+|---|---|---|---|---|
+| 1 | Téléphone en mode avion | `onFailure` | `UnknownHostException : Unable to resolve host "spamguard.sikapal.org": No address associated with hostname` | Sans connexion réseau ni DNS, le téléphone ne peut pas résoudre le nom de domaine du serveur. |
+| 2 | Faute de frappe dans le nom de domaine | `onFailure` | `UnknownHostException : Unable to resolve host "spamguard.sikapall.org": No address associated with hostname` | Le serveur DNS ne trouve aucune adresse IP associée à ce nom de domaine inexistant. |
+| 3 | URL en `http://` au lieu de `https://` | `onFailure` | `UnknownServiceException : CLEARTEXT communication to spamguard.sikapal.org not permitted by network security policy` | Android bloque par défaut le trafic HTTP en clair en l'absence de configuration `cleartextTrafficPermitted`. |
+| 4 | Chemin erroné dans `ApiService` (`api/sant`) | `onResponse` (`isSuccessful() == false`) | `Erreur HTTP 404` | Le serveur a bien reçu la requête HTTPS mais la route demandée n'existe pas côté FastAPI. |
+| 5 | Texte composé uniquement d'espaces sans vérification côté app | `onResponse` (`isSuccessful() == false`) | `422` — `Le texte doit contenir entre 1 et 1000 caractères.` | Le serveur reçoit le JSON mais Pydantic rejette le champ vide après `strip_whitespace=True` et renvoie une erreur de validation 422. |

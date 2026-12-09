@@ -1,29 +1,35 @@
 package com.supptic.spamguard.viewmodel;
 
-import android.app.Application;
-
-import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
 
 import com.supptic.spamguard.data.AnalyseRepository;
 import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 
 import java.util.List;
 
-public class AnalyseViewModel extends AndroidViewModel {
+public class AnalyseViewModel extends ViewModel {
 
     private final AnalyseRepository repository = AnalyseRepository.getInstance();
 
     private final MutableLiveData<Resultat<ReponseAnalyse>> analyse = new MutableLiveData<>();
     private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
+    private final MutableLiveData<Resultat<EtatServeur>> etatServeur = new MutableLiveData<>();
 
-    public AnalyseViewModel(@NonNull Application application) {
-        super(application);
+    // ----- État du serveur (MainActivity) -----
+
+    public LiveData<Resultat<EtatServeur>> getEtatServeur() {
+        return etatServeur;
+    }
+
+    public void verifierServeur() {
+        etatServeur.setValue(Resultat.chargement());
+        repository.verifierServeur(etatServeur::setValue);
     }
 
     // ----- Analyse (MainActivity) -----
@@ -34,10 +40,11 @@ public class AnalyseViewModel extends AndroidViewModel {
 
     public void analyser(String texte) {
         analyse.setValue(Resultat.chargement());
-        repository.analyser(getApplication(), texte, analyse::setValue);
+        repository.analyser(texte, analyse::setValue);
     }
 
     // ----- Historique (HistoriqueActivity) -----
+
     public LiveData<List<Analyse>> getHistorique() {
         return repository.getHistorique();
     }
@@ -47,12 +54,13 @@ public class AnalyseViewModel extends AndroidViewModel {
     }
 
     // ----- Infos du modèle (ModeleActivity) -----
+
     public LiveData<Resultat<InfosModele>> getInfos() {
         return infos;
     }
 
     public void chargerInfos() {
         infos.setValue(Resultat.chargement());
-        repository.infosModele(getApplication(), infos::setValue);
+        repository.infosModele(infos::setValue);
     }
 }
