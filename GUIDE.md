@@ -68,14 +68,14 @@
 - Le fichier `README.md` à la racine est le mode d'emploi « utilisateur » du projet (installation,
   lancement, résultats). Ce guide-ci est le mode d'emploi « équipe » (qui fait quoi, comment, dans
   quel ordre).
-- Les réponses aux questions de cours vont dans `Reponse-Evina-ITT3IR.md` (à créer à l'étape 7). Elles sont
+- Les réponses aux questions de cours vont dans `REPONSES.md` (à créer à l'étape 7). Elles sont
   déjà rédigées au §15 : recopiez-les avec vos propres mots et **vos** chiffres.
 
 ### 0.4 La check-list des livrables (à cocher à la fin)
 
 - [ ] Dépôt GitHub public avec `main`, `develop`, les branches `feature/*` et le tag `v1.0`
 - [ ] Un `README.md` complet (installation, lancement, tableau des résultats, captures, auteurs)
-- [ ] `Reponse-Evina-ITT3IR.md` avec les 3 questions de cours + le paragraphe sur le SMS français
+- [ ] `REPONSES.md` avec les 3 questions de cours + le paragraphe sur le SMS français
 - [ ] Le dataset versionné dans `ml/data/`
 - [ ] `ml/train.py`, `ml/modele/spam_model.joblib`, `ml/modele/metrics.json`
 - [ ] `api/main.py` qui démarre avec `uvicorn`
@@ -215,7 +215,7 @@ client/serveur, ce qui est la compétence centrale du cours.
 SpamGuard/
 ├── GUIDE.md                  ← ce fichier (socle, non demandé par le sujet)
 ├── README.md                 ← mode d'emploi + résultats (livrable)
-├── Reponse-Evina-ITT3IR.md               ← questions de cours (livrable, étape 7)
+├── REPONSES.md               ← questions de cours (livrable, étape 7)
 ├── requirements.txt          ← dépendances Python (A, étape 0)
 ├── .gitignore                ← A, étape 0
 ├── ml/
@@ -312,7 +312,7 @@ rédigée**, cohérente avec le sujet. Recopiez-la dans le document fourni (ou d
 >
 > **Livrables et critères de réussite :** dépôt avec historique de commits par membre, branches et
 > PR relues, issues ; code ML + API + Android ; dataset et scripts ; tableau des résultats ;
-> 4 captures ; `Reponse-Evina-ITT3IR.md` ; README d'installation ; APK dans une release `v1.0`. Réussite si :
+> 4 captures ; `REPONSES.md` ; README d'installation ; APK dans une release `v1.0`. Réussite si :
 > l'app analyse un SMS de bout en bout sur émulateur, les 3 écrans fonctionnent, les métriques sont
 > affichées, l'API gère les erreurs 422, et le dépôt démontre le travail des deux membres.
 
@@ -876,7 +876,7 @@ Exemple de `metrics.json` (vos valeurs seront proches, pas forcément identiques
 > Le fichier a un en-tête (`label`, `texte`) ou un mauvais séparateur : vérifiez les premières
 > lignes avec un éditeur. Le vrai fichier n'a **pas** d'en-tête.
 
-### 6.5 Les deux questions de cours (à recopier dans `Reponse-Evina-ITT3IR.md` plus tard)
+### 6.5 Les deux questions de cours (à recopier dans `REPONSES.md` plus tard)
 
 1. Un modèle qui répond toujours `ham` aurait quelle exactitude sur ce dataset ? Pourquoi
    l'exactitude seule est-elle trompeuse ?
@@ -3650,7 +3650,7 @@ Dans l'émulateur, utilisez l'icône **appareil photo** de la barre latérale (o
 
 Nommez-les **exactement** comme dans le README.
 
-### 12.6 `Reponse-Evina-ITT3IR.md`
+### 12.6 `REPONSES.md`
 
 Créez ce fichier à la racine et recopiez les réponses du §15, avec **vos** chiffres :
 
@@ -3682,7 +3682,7 @@ git tag
 - [ ] `main` contient tout, le tag `v1.0` existe et pointe sur le bon commit.
 - [ ] La release GitHub contient l'APK.
 - [ ] Le README affiche les captures et les vrais chiffres.
-- [ ] `Reponse-Evina-ITT3IR.md` est présent.
+- [ ] `REPONSES.md` est présent.
 - [ ] `git log` montre des commits des **deux** membres.
 - [ ] Les 4 PR principales sont mergées et les issues fermées.
 - [ ] Aucun `.venv/`, `build/`, `local.properties`, `*.jks` dans le dépôt :
@@ -3742,7 +3742,7 @@ sujet demande « les tests fonctionnels et les tests de l'API ».
 | T28 | Commits des deux membres dans `git log` | ☐ |
 | T29 | Tag `v1.0` + release avec APK | ☐ |
 | T30 | README avec 4 captures et résultats réels | ☐ |
-| T31 | `Reponse-Evina-ITT3IR.md` présent | ☐ |
+| T31 | `REPONSES.md` présent | ☐ |
 | T32 | Aucun fichier interdit versionné | ☐ |
 
 > **ASTUCE** — Pour T30, les captures doivent être **lisibles** : augmentez la taille de police de
@@ -4062,7 +4062,7 @@ une garantie.
 | 2 | 30 min | Corrige, teste | Corrige, teste | Deux PR prêtes |
 | 3 | 45 min | Merge historique | Étape 6 : écran modèle | Conflits à résoudre |
 | 3 | 30 min | Aide à la résolution, relit | Résout les 3 conflits | `develop` stable |
-| 3 | 30 min | Release, README | Captures, `Reponse-Evina-ITT3IR.md` | Tag + APK |
+| 3 | 30 min | Release, README | Captures, `REPONSES.md` | Tag + APK |
 | 3 | 15 min | Répétition démo | Répétition démo | Prêts |
 
 > **ASTUCE** — Le sujet prévoit que B code l'étape 3 **pendant** les étapes 1–2 de A. Si vous
@@ -4159,12 +4159,12 @@ Closes #4
 | Critère | Poids | Où le voir |
 |---|---|---|
 | Fonctionnalité de bout en bout | élevé | démo + APK |
-| Qualité du modèle et évaluation honnête | élevé | `metrics.json`, README, `Reponse-Evina-ITT3IR.md` |
+| Qualité du modèle et évaluation honnête | élevé | `metrics.json`, README, `REPONSES.md` |
 | Architecture MVVM et propreté du code | moyen | packages, Repository, ViewModel, états |
 | Interface Material 3 | moyen | captures, démo |
 | Git en binôme (branches, PR, issues, commits) | élevé | onglet Insights/Network, PR |
 | Documentation et reproductibilité | moyen | README, GUIDE, instructions APK |
-| Réponses de cours et recul critique | moyen | `Reponse-Evina-ITT3IR.md`, oral |
+| Réponses de cours et recul critique | moyen | `REPONSES.md`, oral |
 
 ---
 
@@ -4250,7 +4250,7 @@ git branch -d feature/ma-tache
 
 **Documentation**
 - [ ] README avec installation, résultats réels, 4 captures, auteurs
-- [ ] `Reponse-Evina-ITT3IR.md` avec les 4 sections
+- [ ] `REPONSES.md` avec les 4 sections
 - [ ] `GUIDE.md` conservé (bonus de clarté)
 - [ ] Instructions APK claires
 
