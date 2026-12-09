@@ -114,7 +114,7 @@ reliée par USB avec `adb reverse tcp:8000 tcp:8000` (l'URL de test pointe alors
 - `api/` — serveur FastAPI
 - `android/` — application Android (Java/XML, MVVM)
 - `GUIDE.md` — guide de réalisation complet pour le binôme
-- `REPONSES.md` — réponses aux questions de cours
+- `Reponse-Evina-ITT3IR.md` — réponses aux questions de cours
 
 ## Données
 
