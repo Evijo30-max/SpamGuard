@@ -17,6 +17,15 @@ un historique et les performances du modèle.
 Android (Java/XML, MVVM + Retrofit)  ──HTTP/JSON──▶  FastAPI  ──▶  spam_model.joblib
 ```
 
+## Télécharger l'APK (le plus simple)
+
+[Télécharger `SpamGuard-v1.0.apk`](https://github.com/Evijo30-max/SpamGuard/releases/download/v1.0/SpamGuard-v1.0.apk),
+puis l'installer sur le téléphone (autoriser l'installation depuis une source inconnue).
+
+**Aucune API ni configuration n'est nécessaire** : le modèle est embarqué dans l'APK et l'analyse
+se fait directement sur le téléphone, même sans réseau. L'API FastAPI reste utilisée en priorité
+lorsqu'elle est joignable.
+
 ## 1. Entraîner le modèle
 
 ```bash
@@ -63,7 +72,8 @@ Ouvrir le dossier `android/` dans Android Studio, démarrer un émulateur (ou br
 
 L'application fonctionne **directement hors-ligne** grâce au modèle embarqué (`android/app/src/main/assets/model.json`) : si l'API FastAPI tourne, elle est interrogée en priorité ; sinon, l'application bascule automatiquement sur le modèle local sans erreur « Serveur injoignable » (voir `DEPANNAGE.md`).
 
-L'APK de la version 1.0 est joint à la release GitHub (`SpamGuard-v1.0.apk`).
+L'APK de la version 1.0 (mis à jour le 10/12/2026) est joint à la release GitHub : il contient le
+modèle embarqué et fonctionne donc sans serveur.
 
 ## Résultats obtenus (jeu de test)
 
