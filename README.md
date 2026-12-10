@@ -1,8 +1,8 @@
 # SpamGuard
 
 **Auteurs :**
-- **EVINA MBAHO Eric** — ITT3-IR (Étudiant A)
-- **AKEH Laila Rosalie** — ITT3-RC (Étudiant B)
+- **EVINA MBAHO Eric** — ITT3-IR (Étudiant A) — GitHub : [@Evijo30-max](https://github.com/Evijo30-max)
+- **AKEH Laila Rosalie** — ITT3-RC (Étudiant B) — GitHub : [@akehlaila-del](https://github.com/akehlaila-del)
 
 Détection de SMS frauduleux : modèle scikit-learn + API FastAPI + application Android
 (TP Sup'Ptic, Licence 3 IR-RC). Thème n°6 « AntiArnaque ».
